@@ -17,6 +17,10 @@ class QueryBackend(ABC):
     `datetime` bounds, and normalized records.
     """
 
+    # True when `read_object` itself needs the object list and live describe, so the
+    # configured catalog's schema cannot stand in for them during a sync.
+    reads_need_live_describe: bool = False
+
     @abstractmethod
     def list_objects(self) -> List[str]:
         """Queryable object names, lowercased, as stream names."""
