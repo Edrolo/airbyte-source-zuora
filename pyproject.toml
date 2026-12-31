@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "airbyte-source-zuora"
-version = "0.3.0"
+version = "0.4.0"
 description = "Airbyte source connector for Zuora."
 authors = ["Airbyte <contact@airbyte.io>"]
 license = "MIT"

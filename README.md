@@ -42,6 +42,31 @@ Config conforms to [`source_zuora/spec.json`](source_zuora/spec.json):
 | `client_id` | yes | OAuth client ID (secret). |
 | `client_secret` | yes | OAuth client secret (secret). |
 | `window_in_days` | no | Size of each incremental date slice (default `90`). Larger = fewer, bigger jobs. |
+| `objects_to_discover` | no | List of object names to offer as streams. Empty (default) discovers everything — see [Limiting discovery](#limiting-discovery). |
+
+## Limiting discovery
+
+Under `Data Query`, discovery runs `SHOW TABLES` plus one `DESCRIBE` job per object, which is
+about 190 jobs on a full tenant. Set `objects_to_discover` to describe only the objects you sync:
+
+```json
+"objects_to_discover": ["account", "invoice", "invoiceitem", "subscription"]
+```
+
+- Case, surrounding spaces, blanks and duplicates are ignored.
+- A name that Zuora does not return, or that the connector excludes, fails `check` and
+  `discover` with an error naming it. Names differ between the two APIs (`orders` in Data Query is
+  `order` in AQuA). A listed object with no queryable fields fails `discover`.
+- **List every stream the connection syncs.** Airbyte treats a stream missing from discovery as
+  removed from the source and, depending on the connection's schema-change setting, may drop it
+  from the connection.
+- The list does not affect `read`, which syncs whatever the configured catalog selects.
+
+During `read`, `Data Query` takes schemas from the configured catalog, so it runs no `SHOW TABLES`
+and no `DESCRIBE`. It still describes a stream whose catalog schema is empty or lacks the cursor
+discovery would pick (Airbyte strips deselected fields), and one that has no cursor at all. `AQuA`
+still lists and describes on every read, because its queries need canonical names and relationships
+that the catalog does not hold.
 
 ## Choosing the query API
 

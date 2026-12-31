@@ -161,6 +161,10 @@ class ZuoraAquaClient(QueryBackend):
     workflow, and discovers schemas through the XML Describe API.
     """
 
+    # The query needs canonical names and the relationships behind each foreign key,
+    # and the catalog's lowercase schema carries neither.
+    reads_need_live_describe = True
+
     def __init__(
         self,
         url_base: str,

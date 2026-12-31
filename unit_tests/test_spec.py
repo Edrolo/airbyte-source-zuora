@@ -21,3 +21,11 @@ def test_query_api_is_optional_so_saved_configs_stay_valid():
 
 def test_data_query_description_scopes_itself_to_the_data_query_backend():
     assert "Data Query" in PROPERTIES["data_query"]["description"]
+
+
+def test_objects_to_discover_is_an_optional_list_of_strings():
+    # Airbyte's form renders an array of plain strings as a tag input.
+    field = PROPERTIES["objects_to_discover"]
+    assert field["type"] == "array"
+    assert field["items"] == {"type": "string"}
+    assert "objects_to_discover" not in SPEC["connectionSpecification"]["required"]

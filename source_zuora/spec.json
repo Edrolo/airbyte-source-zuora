@@ -73,6 +73,19 @@
         ],
         "default": "Live"
       },
+      "objects_to_discover": {
+        "title": "Objects to Discover",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Optional. Zuora object names to offer as streams, for example `account` or `invoiceitem`. Only these are looked up, which makes schema discovery much faster. Leave empty to discover every object. Include every stream you sync: Airbyte treats a stream left out as removed from the source.",
+        "examples": [
+          "account",
+          "invoice",
+          "subscription"
+        ]
+      },
       "client_id": {
         "type": "string",
         "title": "Client ID",
